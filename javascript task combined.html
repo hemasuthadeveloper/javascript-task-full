@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Practice Tasks</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+  }
+
+  ul {
+    list-style-type: square;
+    color:red;
+    font-size: 18px;
+  }
+
+  ul li {
+    margin: 6px 0;
+  }
+
+  .hover-box {
+    width: 200px;
+    height: 100px;
+    background-color: lightgray;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  img {
+    width: 150px;
+    margin-top: 10px;
+  }
+
+  input:focus {
+    border: 5px solid orangered;
+  }
+
+  .card {
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    color: white;
+    background-color:red;
+  }
+
+  .card h3 {
+    margin-bottom: 10px;
+  }
+
+  .box {
+    padding: 20px;
+    border: 1px solid #333;
+  }
+
+  .bg {
+    background-color: lightblue;
+  }
+
+  .text {
+    color: darkblue;
+    font-weight: bold;
+  }
+
+  footer {
+    background: #333;
+    color: white;
+    padding: 15px;
+    text-align: center;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .grid div {
+    background-color: blue;
+    padding: 20px;
+    text-align: center;
+    color: white;
+  }
+
+  .modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .modal-content {
+    background: #fff;
+    padding: 20px;
+    width: 300px;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .menu a {
+    margin-right: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    color: black;
+  }
+
+  .menu .active {
+    color: green;
+    font-weight: bold;
+  }
+
+  #target {
+    margin-top: 800px;
+    padding: 30px;
+    background: lightgray;
+  }
+  section{
+    padding:20px;background:#f2f2f2;margin:10px 0
+}
+header,footer{
+    background:#333;
+    color:white;
+    padding:15px;
+    text-align:center}
+.faq-answer{
+    display:none;
+    margin-left:20px}
+.success{
+    color:green;
+    font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<!-- 1 -->
+<h1>1. Click Name to Change Color</h1>
+<p id="name" onclick="changeColor()">Hema Sutha</p>
+
+<!-- 2 -->
+<h1>2. Two Buttons with Messages</h1>
+<button onclick="msg1()">Button 1</button>
+<button onclick="msg2()">Button 2</button>
+<p id="message"></p>
+
+<!-- 3 -->
+<h1>3. Display Input Value</h1>
+<input type="text" id="inputValue">
+<button onclick="showValue()">Show Value</button>
+<p id="output"></p>
+
+<!-- 4 -->
+<h1>4. Change Background on Mouse Enter</h1>
+<div class="hover-box" onmouseenter="changeBg(this)">Hover Me</div>
+
+<!-- 5 -->
+<h1>5. Form Reset Using JavaScript</h1>
+<form id="myForm">
+  <input type="text" placeholder="Name"><br><br>
+  <input type="email" placeholder="Email"><br><br>
+  <button type="button" onclick="resetForm()">Reset</button>
+</form>
+
+<!-- 6 -->
+<h1>6. Show and Hide Image</h1>
+<button onclick="showImage()">Show</button>
+<button onclick="hideImage()">Hide</button><br>
+<img id="myImage" src="girl image 1.png" style="display:none">
+
+<!-- 7 -->
+<h1>7. Make Text Bold</h1>
+<p id="boldText">This is a paragraph.</p>
+<button onclick="makeBold()">Make Bold</button>
+
+<!-- 8 -->
+<h1>8. Styled Unordered List</h1>
+<ul>
+  <li>HTML</li>
+  <li>CSS</li>
+  <li>JavaScript</li>
+</ul>
+
+<!-- 9 -->
+<h1>9. Character Counter</h1>
+<input type="text" onkeyup="countChars(this)">
+<p>Characters: <span id="count">0</span></p>
+
+<!-- 10 -->
+<h1>10. Toggle Text Visibility</h1>
+<p id="toggleText">This text can be hidden or shown.</p>
+<button onclick="toggleText()">Toggle</button>
+
+<!-- 11 -->
+<h1>11. Change Border Color on Focus</h1>
+<input type="text" placeholder="Focus on me">
+
+<!-- 12 -->
+<h1>12. Display Today’s Day</h1>
+<p id="day"></p>
+
+<!-- 13 -->
+<h1>13. Enable Button When Checkbox Checked</h1>
+<input type="checkbox" id="check" onclick="enableBtn()"> I Agree
+<br><br>
+<button id="btn" disabled>Submit</button>
+
+<!-- 14 -->
+<h1>14. Change Font Family Using JavaScript</h1>
+<p id="fontText">Change my font</p>
+<button onclick="changeFont()">Change Font</button>
+
+<!-- 15 -->
+<h1>15. Simple Card Layout</h1>
+<div class="card">
+  <h3>Card Title</h3>
+  <p>This is a simple card layout using HTML and CSS.</p>
+</div>
+
+<!-- 16 -->
+<h1>16. Confirmation Before Form Submit</h1>
+<form onsubmit="return confirmSubmit()">
+  <input type="text" required placeholder="Enter name">
+  <br><br>
+  <button type="submit">Submit</button>
+</form>
+
+<!-- 17 -->
+<h1>17. Change One Input Based on Another</h1>
+<input type="text" id="input1" onkeyup="copyText()" placeholder="Type here">
+<br><br>
+<input type="text" id="input2" placeholder="Auto filled">
+
+<!-- 18 -->
+<h1>18. Clear Paragraph Content</h1>
+<p id="para">This text will be cleared.</p>
+<button onclick="clearText()">Clear</button>
+
+<!-- 19 -->
+<h1>19. Check Even or Odd</h1>
+<input type="number" id="num">
+<button onclick="checkEvenOdd()">Check</button>
+<p id="result"></p>
+
+<!-- 20 -->
+<h1>20. Dropdown Background Color Change</h1>
+<select onchange="changePageBg(this.value)">
+  <option value="">Select Color</option>
+  <option value="lightblue">Light Blue</option>
+  <option value="lightgreen">Light Green</option>
+  <option value="lightpink">Light Pink</option>
+</select>
+
+<!-- 21 -->
+<h1>21. Print Length of String</h1>
+<input type="text" id="str">
+<button onclick="printLength()">Check Length</button>
+<p id="len"></p>
+
+<!-- 22 -->
+<h1>22. Disabled Submit Button by Default</h1>
+<button disabled>Submit</button>
+
+<!-- 23 -->
+<h1>23. Add Multiple CSS Classes</h1>
+<div id="myBox" class="box">Box Element</div>
+<button onclick="addClasses()">Add Classes</button>
+
+<!-- 24 -->
+<h1>24. Simple Footer</h1>
+<footer>© 2025 My Website | All Rights Reserved</footer>
+
+<!-- 25 -->
+<h1>25. Message on Page Load</h1>
+<p id="loadMsg"></p>
+
+<!-- 26 -->
+<h1>26. Allow Only Numbers</h1>
+<input type="text" oninput="this.value = this.value.replace(/[^0-9]/g,'')">
+
+<!-- 27 -->
+<h1>27. Remove List Item on Click</h1>
+<ul>
+  <li onclick="removeItem(this)">Item 1</li>
+  <li onclick="removeItem(this)">Item 2</li>
+  <li onclick="removeItem(this)">Item 3</li>
+</ul>
+
+<!-- 28 -->
+<h1>28. Password Length Validation</h1>
+<input type="password" id="pwd" placeholder="Enter password">
+<button onclick="checkPassword()">Check</button>
+<p id="pwdMsg"></p>
+
+<!-- 29 -->
+<h1>29. CSS Grid Layout</h1>
+<div class="grid">
+  <div>Box 1</div>
+  <div>Box 2</div>
+  <div>Box 3</div>
+</div>
+
+<!-- 30 -->
+<h1>30. Change Styles Using One Function</h1>
+<p class="change">Text 1</p>
+<p class="change">Text 2</p>
+<p class="change">Text 3</p>
+<button onclick="changeStyle()">Change Style</button>
+
+<!-- 31 -->
+<h1>31. Store Username in localStorage</h1>
+<input type="text" id="username" placeholder="Enter username">
+<button onclick="saveName()">Save</button>
+<p id="displayName"></p>
+
+<!-- 32 -->
+<h1>32. Disable Right Click</h1>
+<p>Right click is disabled on this page.</p>
+
+<!-- 33 -->
+<h1>33. Count Vowels</h1>
+<input type="text" id="vowelText">
+<button onclick="countVowels()">Count</button>
+<p id="vowelCount"></p>
+
+<!-- 34 -->
+<h1>34. Simple Modal Box</h1>
+<button onclick="openModal()">Open Modal</button>
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <p>This is a modal box</p>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+<!-- 35 -->
+<h1>35. Sort Numbers</h1>
+<input type="text" id="numbers" placeholder="e.g. 5,3,1">
+<button onclick="sortNumbers()">Sort</button>
+<p id="sorted"></p>
+<!-- task 36 -->
+<h1>36. Change Image from Dropdown</h1>
+
+<select onchange="changeImage(this.value)">
+  <option value="girl image 1.png">Select</option>
+  <option value="craiyon_130934_image 1.png">Red</option>
+  <option value="craiyon_131326_image 1.png">Green</option>
+  <option value="craiyon_131144_image 1.png">Blue</option>
+</select>
+
+<br><br>
+
+<img id="img" src="craiyon_131144_image 1.png" width="150">
+<!-- 37 -->
+<h1>37. Highlight Active Menu</h1>
+<div class="menu">
+  <a onclick="setActive(this)">Home</a>
+  <a onclick="setActive(this)">About</a>
+  <a onclick="setActive(this)">Contact</a>
+</div>
+
+<!-- 38 -->
+<h1>38. Match Passwords</h1>
+
+<input type="password" id="p1" placeholder="Password"><br><br>
+<input type="password" id="p2" placeholder="Confirm Password"><br><br>
+
+<button onclick="matchPwd()">Check</button>
+<p id="matchMsg"></p>
+
+
+<!-- 39 -->
+<h1>39. Warning on Length Exceed</h1>
+<input type="text" onkeyup="checkLimit(this)">
+<p id="warn"></p>
+
+<!-- 40 -->
+<h1>40. Scroll to Section</h1>
+<button onclick="scrollToSection()">Go to Section</button>
+<div id="target">Target Section</div>
+
+<h1>41. Log all form input values on submit</h1>
+<form onsubmit="logValues(event)">
+<input name="name" placeholder="Name">
+<input name="email" placeholder="Email">
+<button type="submit">Submit</button>
+</form>
+<hr>
+
+<h1>42. Toggle between two text values</h1>
+<p id="toggleTextValue">Hello</p>
+<button onclick="toggleTextValue()">Toggle</button>
+<hr>
+
+<h1>43. Simple FAQ show / hide</h1>
+<p onclick="toggleFaq(this)">What is HTML?</p>
+<div class="faq-answer">HTML is a markup language.</div>
+
+<p onclick="toggleFaq(this)">What is CSS?</p>
+<div class="faq-answer">CSS styles web pages.</div>
+<hr>
+
+<h1>44. Message on copy text</h1>
+
+<p id="copyText">Copy this text</p>
+<p id="copyMsg"></p>
+
+<h1>45. Convert text to uppercase</h1>
+<input id="upperInput">
+<button onclick="toUpper()">Convert</button>
+<p id="upperResult"></p>
+<hr>
+
+<h1>46. Count words in textarea</h1>
+
+<textarea id="textArea" rows="4" cols="40" placeholder="Type something..."></textarea><br><br>
+
+<button onclick="countWords()">Count Words</button>
+
+<p id="wordCount"></p>
+
+<h1>47. Disable all input fields</h1>
+<input><input><input>
+<button onclick="disableAll()">Disable Inputs</button>
+<hr>
+
+<h1>48. Page layout using semantic tags</h1>
+<header>Header Section</header>
+<section>Main Content Section</section>
+<footer>Footer Section</footer>
+<hr>
+
+<h1>49. Success message without reload</h1>
+<form id="successForm">
+  <input id="successInput" required placeholder="Enter something">
+  <button type="submit">Submit</button>
+</form>
+<p id="successMsg" class="success"></p>
+
+
+<h1>50. Change page title dynamically</h1>
+<input id="titleInput" placeholder="Enter new title">
+<button onclick="changeTitle()">Change Title</button>
+
+
+
+<script>
+function changeColor(){
+document.getElementById("name").style.color = "green";
+}
+
+function msg1(){
+    message.innerText="You clicked Button 1";
+}
+function msg2(){
+    message.innerText="You clicked Button 2";
+}
+function showValue(){
+    output.innerText=inputValue.value;
+}
+function changeBg(div){
+    div.style.backgroundColor="lightgreen";
+}
+function resetForm(){
+    myForm.reset();
+}
+function showImage(){
+    myImage.style.display="block";
+}
+function hideImage(){
+    myImage.style.display="none";
+}
+function makeBold(){
+    boldText.style.fontWeight="bold";
+}
+function countChars(i){
+    count.innerText=i.value.length;
+}
+function toggleText(){
+  let el = document.getElementById("toggleText");
+  el.style.display = el.style.display === "none" ? "block" : "none";
+}
+const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+day.innerText = "Today is " + days[new Date().getDay()];
+
+function enableBtn(){
+    btn.disabled=!check.checked;
+}
+function changeFont(){
+    fontText.style.fontFamily="Courier New";
+}
+function confirmSubmit(){
+    return confirm("Are you sure you want to submit?");
+}
+function copyText(){
+    input2.value=input1.value;
+}
+function clearText(){
+    para.innerText="";
+}
+function checkEvenOdd(){
+    result.innerText=num.value%2===0?"Even Number":"Odd Number";
+}
+function changePageBg(color){
+    document.body.style.backgroundColor = color;
+}
+
+function printLength(){
+    len.innerText=str.value.length;
+}
+function removeItem(item){
+  item.remove();
+}
+function checkPassword(){
+  if(pwd.value.length < 8){
+    pwdMsg.innerText = "Password must be at least 8 characters";
+    pwdMsg.style.color = "red";
+  } else {
+    pwdMsg.innerText = "Password is valid";
+    pwdMsg.style.color = "green";
+  }
+}
+function changeStyle() {
+  document.querySelectorAll(".change").forEach(el => {
+    el.style.color = "red";
+    el.style.fontSize = "20px";
+    el.style.fontWeight = "bold";
+  });
+}
+function saveName(){
+    let name = document.getElementById("username").value;
+    localStorage.setItem("username", name);
+}
+
+window.onload = function () {
+    let n = localStorage.getItem("username");
+    if (n) {
+        document.getElementById("displayName").innerText = "Welcome " + n;
+    }
+    document.getElementById("loadMsg").innerText = "Page has finished loading!";
+};
+function changeImage(value) {
+    const img = document.getElementById("img");
+
+    if (value !== "") {
+        img.src = value;
+    }
+}
+
+function addClasses(){
+    myBox.classList.add("bg","text");
+}
+window.onload=()=>{
+    let n=localStorage.getItem("username");if(n)displayName.innerText="Welcome "+n;loadMsg.innerText="Page has finished loading!";
+}
+function saveName(){
+    localStorage.setItem("username",username.value);
+}
+document.addEventListener("contextmenu",e=>e.preventDefault());
+function countVowels(){
+    let t=vowelText.value.toLowerCase().match(/[aeiou]/g);vowelCount.innerText=t?t.length:0;
+}
+function openModal(){
+    modal.style.display="flex";
+}
+function closeModal(){
+    modal.style.display="none";
+}
+function sortNumbers(){
+    sorted.innerText=numbers.value.split(",").map(Number).sort((a,b)=>a-b).join(", ");
+}
+function changeImage(s){
+    img.src=s;
+}
+function setActive(el){
+    document.querySelectorAll(".menu a").forEach(a=>a.classList.remove("active"));el.classList.add("active");
+}
+function matchPwd(){
+    pwdMsg.innerText=p1.value===p2.value?"Passwords match":"Passwords do not match";
+}
+function checkLimit(i){
+    warn.innerText=i.value.length>10?"Limit exceeded!":"";
+}
+function scrollToSection(){
+    target.scrollIntoView({behavior:"smooth"});
+    }
+    function logValues(e){
+  e.preventDefault()
+  let data=new FormData(e.target)
+  for(let [k,v] of data.entries()) console.log(k,v)
+}
+function matchPwd() {
+    let p1 = document.getElementById("p1").value;
+    let p2 = document.getElementById("p2").value;
+    let msg = document.getElementById("matchMsg");
+
+    if (p1 === "" || p2 === "") {
+        msg.innerText = "Please fill both fields";
+        msg.style.color = "orange";
+    } 
+    else if (p1 === p2) {
+        msg.innerText = "Passwords match ✅";
+        msg.style.color = "green";
+    } 
+    else {
+        msg.innerText = "Passwords do not match ❌";
+        msg.style.color = "red";
+    }
+}
+function countWords() {
+  let text = document.getElementById("textArea").value.trim();
+
+  if (text === "") {
+    document.getElementById("wordCount").innerText = "Word count: 0";
+  } else {
+    let words = text.split(/\s+/);
+    document.getElementById("wordCount").innerText = "Word count: " + words.length;
+  }
+}
+document.getElementById("successForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  document.getElementById("successMsg").innerText = "Form submitted successfully!";
+});
+
+
+document.getElementById("copyText").addEventListener("copy", function () {
+    document.getElementById("copyMsg").innerText = "Text copied successfully!";
+});
+
+function toggleTextValue() {
+  let text = document.getElementById("toggleTextValue");
+  text.innerText = text.innerText === "Hello" ? "Welcome" : "Hello";
+}
+
+function toggle(){
+  toggleText.innerText=toggleText.innerText==="Hello"?"Welcome":"Hello"
+}
+
+function toggleFaq(q){
+  let ans=q.nextElementSibling
+  ans.style.display=ans.style.display==="block"?"none":"block"
+}
+
+function showCopy(){
+  copyMsg.innerText="Text copied!"
+}
+
+function toUpper(){
+  upperResult.innerText=upperInput.value.toUpperCase()
+}
+
+function countWords(){
+  let text=textArea.value.trim()
+  wordCount.innerText=text?text.split(/\s+/).length:0
+}
+
+function disableAll(){
+  document.querySelectorAll("input").forEach(i=>i.disabled=true)
+}
+
+function showSuccess(e){
+  e.preventDefault()
+  successMsg.innerText="Form submitted successfully!"
+}
+
+function changeTitle(){
+  document.title=titleInput.value
+}
+function changeTitle() {
+  let title = document.getElementById("titleInput").value;
+  document.title = title;
+}
+
+</script>
+
+</body>
+</html>
